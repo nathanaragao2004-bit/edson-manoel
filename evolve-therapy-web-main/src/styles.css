@@ -1,0 +1,139 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — Edson Manoel Psicologia.
+ * Editorial premium, paleta bege/nude/marrom/terracota.
+ * Todas as cores em oklch via tokens semânticos.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Custom brand tokens */
+  --color-bege: var(--bege);
+  --color-nude: var(--nude);
+  --color-marrom: var(--marrom);
+  --color-terracota: var(--terracota);
+  --color-cream: var(--cream);
+
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Brand palette — masculine navy/steel */
+  --cream: oklch(0.985 0.005 250);           /* #F7F9FC ice */
+  --bege: oklch(0.945 0.012 245);            /* #E9EEF5 mist */
+  --nude: oklch(0.72 0.045 240);             /* #94A8C2 steel */
+  --marrom: oklch(0.22 0.06 255);            /* #0F1B3D deep navy */
+  --terracota: oklch(0.55 0.16 250);         /* #2F5FD1 accent blue */
+
+
+  --background: var(--cream);
+  --foreground: var(--marrom);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--marrom);
+  --popover: var(--cream);
+  --popover-foreground: var(--marrom);
+  --primary: var(--marrom);
+  --primary-foreground: var(--cream);
+  --secondary: var(--bege);
+  --secondary-foreground: var(--marrom);
+  --muted: var(--bege);
+  --muted-foreground: oklch(0.45 0.025 45);
+  --accent: var(--terracota);
+  --accent-foreground: var(--cream);
+  --destructive: oklch(0.55 0.18 25);
+  --destructive-foreground: var(--cream);
+  --border: oklch(0.88 0.018 245);
+  --input: oklch(0.88 0.018 245);
+  --ring: var(--terracota);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--marrom);
+  }
+
+  ::selection {
+    background: var(--terracota);
+    color: var(--cream);
+  }
+}
+
+@utility container-editorial {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1280px;
+  padding-inline: 1.5rem;
+}
+
+@utility hairline {
+  display: inline-block;
+  width: 3rem;
+  height: 1px;
+  background-color: var(--terracota);
+  vertical-align: middle;
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terracota);
+  font-weight: 500;
+}
